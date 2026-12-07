@@ -12,23 +12,23 @@ description: От пустого каталога до установленно�
 где их взять:
 
 ```bash
-export BERTH_REGISTRY="$HOME/Projects/berth-registry"   # папка или https://…
-export BERTH_PUBKEY="$(cat "$BERTH_REGISTRY/.keys/berth-signing.pub")"
+export LATTICE_REGISTRY="$HOME/Projects/lattice-registry"   # папка или https://…
+export LATTICE_PUBKEY="$(cat "$LATTICE_REGISTRY/.keys/lattice-signing.pub")"
 ```
 
-`BERTH_PUBKEY` — base64 ed25519-ключа. Без него установка работает, но подписи не проверяются:
+`LATTICE_PUBKEY` — base64 ed25519-ключа. Без него установка работает, но подписи не проверяются:
 в боковой панели и в диалоге настроек будет предупреждение.
 
 Проверить, что каталог читается:
 
 ```bash
-berth --registry "$BERTH_REGISTRY" list
+lattice --registry "$LATTICE_REGISTRY" list
 ```
 
 ## 2. Поставить проект
 
 ```bash
-berth --registry "$BERTH_REGISTRY" install ripgrep
+lattice --registry "$LATTICE_REGISTRY" install ion
 ```
 
 Порядок шагов виден в логе: `downloading → verifying → unpacking → activating → recording`.
@@ -45,9 +45,9 @@ berth --registry "$BERTH_REGISTRY" install ripgrep
 ## 3. Запустить
 
 ```bash
-berth which ripgrep     # путь до бинарника
-berth run ripgrep --version
-rg --version            # shim в ~/.local/bin
+lattice which ion     # путь до бинарника
+lattice run ion --version
+ion --version            # shim в ~/.local/bin
 ```
 
 В приложении кнопка **Открыть** открывает `.app`-бандл как приложение, а консольный бинарник —
@@ -56,10 +56,10 @@ rg --version            # shim в ~/.local/bin
 ## 4. Обновить и откатить
 
 ```bash
-berth --registry "$BERTH_REGISTRY" update          # все установленные
-berth --registry "$BERTH_REGISTRY" update ripgrep  # только один
-berth rollback ripgrep                             # на предыдущую версию
-berth rollback ripgrep                             # и обратно
+lattice --registry "$LATTICE_REGISTRY" update          # все установленные
+lattice --registry "$LATTICE_REGISTRY" update ion  # только один
+lattice rollback ion                             # на предыдущую версию
+lattice rollback ion                             # и обратно
 ```
 
 Откат не качает архив заново: прошлые версии остаются на диске рядом с текущей, а `rollback`
@@ -71,7 +71,7 @@ berth rollback ripgrep                             # и обратно
 Канал выбирается в настройках приложения или флагом CLI:
 
 ```bash
-berth --registry "$BERTH_REGISTRY" --channel beta install ripgrep
+lattice --registry "$LATTICE_REGISTRY" --channel beta install ion
 ```
 
 Обновления продолжают канал, с которого проект ставили: `stable`-установка не уедет на `nightly`
@@ -81,14 +81,14 @@ berth --registry "$BERTH_REGISTRY" --channel beta install ripgrep
 
 Не всё стоит тащить в собственный каталог. Манифест может объявить:
 
-| Стратегия         | Что делает Berth                                                        |
+| Стратегия         | Что делает Lattice                                                        |
 | ----------------- | ----------------------------------------------------------------------- |
 | `portable`        | Скачивает архив, проверяет sha256, распаковывает в свой каталог.         |
 | `raw`             | Скачивает один файл, делает исполняемым и кладёт в каталог версии.       |
 | `package-manager` | Запускает `brew`/`winget`/`apt`/`dnf`/`pacman` без shell и интерполяции. |
 | `native-installer`| Скачивает установщик, проверяет sha256 и передаёт его системе (`.pkg`, `msi`, `deb`, `rpm`). |
 
-Внешние установки помечены в интерфейсе как **внешние**: Berth не удаляет чужие файлы и не
+Внешние установки помечены в интерфейсе как **внешние**: Lattice не удаляет чужие файлы и не
 управляет их откатом — это делает пакетный менеджер или системный установщик. Запуск такого
 проекта — из меню приложений или терминала.
 
@@ -96,16 +96,16 @@ berth --registry "$BERTH_REGISTRY" --channel beta install ripgrep
 
 Индекс подписывается отдельно от артефактов. Если в манифесте у артефакта есть `signature`
 (base64 ed25519 над sha256 в нижнем регистре), движок проверит и её — но только когда задан
-`BERTH_PUBKEY`:
+`LATTICE_PUBKEY`:
 
 ```bash
-cd ~/Projects/berth-registry
-BERTH_SIGNING_KEY="$(cat .keys/berth-signing.key)" npm run sign-artifacts
-BERTH_PUBKEY="$(cat .keys/berth-signing.pub)" npm run verify-artifacts -- --require
+cd ~/Projects/lattice-registry
+LATTICE_SIGNING_KEY="$(cat .keys/lattice-signing.key)" npm run sign-artifacts
+LATTICE_PUBKEY="$(cat .keys/lattice-signing.pub)" npm run verify-artifacts -- --require
 ```
 
 ## Что дальше
 
-- [Каталог и реестр](/guides/registry/) — формат `index.json` и манифестов.
-- [Публикация проекта](/guides/publishing/) — как добавить свой проект.
-- [Архитектура](/architecture/) — границы крейтов и модель доверия.
+- [Каталог и реестр](../registry/) — формат `index.json` и манифестов.
+- [Публикация проекта](../publishing/) — как добавить свой проект.
+- [Архитектура](../../architecture/) — границы крейтов и модель доверия.

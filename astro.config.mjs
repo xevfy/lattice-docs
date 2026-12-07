@@ -4,10 +4,10 @@ import starlight from "@astrojs/starlight";
 
 export default defineConfig({
   site: "https://xevfy.github.io",
-  base: "/berth-docs",
+  base: "/lattice-docs",
   integrations: [
     starlight({
-      title: "Berth",
+      title: "Lattice",
       description: "Хаб для моих open-source проектов: каталог, установка, обновления.",
       defaultLocale: "root",
       locales: {
@@ -17,17 +17,17 @@ export default defineConfig({
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/xevfy/berth",
+          href: "https://github.com/xevfy/lattice",
         },
       ],
       editLink: {
-        baseUrl: "https://github.com/xevfy/berth-docs/edit/main/",
+        baseUrl: "https://github.com/xevfy/lattice-docs/edit/main/",
       },
       sidebar: [
         {
           label: "Начало работы",
           items: [
-            { label: "Что такое Berth", slug: "index" },
+            { label: "Что такое Lattice", slug: "index" },
             { label: "Установка", slug: "guides/install" },
             { label: "Быстрый старт", slug: "guides/quickstart" },
           ],

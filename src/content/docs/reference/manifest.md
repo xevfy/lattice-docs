@@ -4,30 +4,30 @@ description: Поля project.json, стратегии установки и к�
 ---
 
 Манифест — один JSON на проект в репозитории реестра: `projects/<id>.project.json`.
-Полная версия с JSON Schema — в `berth-registry/SCHEMA.md`.
+Полная версия с JSON Schema — в `lattice-registry/SCHEMA.md`.
 
 ```json
 {
   "schemaVersion": 1,
-  "id": "lyrix",
-  "name": "Lyrix",
-  "summary": "Текст песен в строке меню macOS",
-  "homepage": "https://github.com/xevfy/lyrix",
-  "source": "xevfy/lyrix",
-  "tags": ["macos", "music"],
+  "id": "ion",
+  "name": "Ion",
+  "summary": "Однобинарная утилита из экосистемы Lattice",
+  "homepage": "https://github.com/<owner>/ion",
+  "source": "<owner>/ion",
+  "tags": ["cli"],
   "releases": [
     {
-      "version": "1.4.0",
+      "version": "0.1.0",
       "channel": "stable",
       "publishedAtMs": 1764547200000,
-      "notesUrl": "https://github.com/xevfy/lyrix/releases/tag/v1.4.0",
+      "notesUrl": "https://github.com/<owner>/ion/releases/tag/v0.1.0",
       "artifacts": [
         {
           "target": { "os": "macos", "arch": "aarch64" },
-          "url": "https://github.com/xevfy/lyrix/releases/download/v1.4.0/lyrix-1.4.0-aarch64.zip",
+          "url": "https://github.com/<owner>/ion/releases/download/v0.1.0/ion-0.1.0-darwin-arm64.tar.gz",
           "sha256": "6c62272e07bb014262b821756295c58c17d571243e0b1c2e6b4b4b8f6f0fa5e3",
           "sizeBytes": 3145728,
-          "install": { "type": "portable", "executable": "Lyrix.app/Contents/MacOS/Lyrix" }
+          "install": { "type": "portable", "executable": "ion" }
         }
       ]
     }
@@ -95,7 +95,7 @@ description: Поля project.json, стратегии установки и к�
 ### package-manager
 
 ```json
-{ "type": "package-manager", "manager": "brew", "package": "xevfy/tap/lyrix" }
+{ "type": "package-manager", "manager": "brew", "package": "example/tap/ion" }
 ```
 
 `manager`: `brew`, `winget`, `scoop`, `apt`, `dnf`, `pacman`. Установку и обновления делает

@@ -1,6 +1,6 @@
 ---
 title: Каталог и реестр
-description: Как устроен каталог Berth, чем реестр отличается от приложения и почему индекс подписан.
+description: Как устроен каталог Lattice, чем реестр отличается от приложения и почему индекс подписан.
 ---
 
 ## Реестр — это данные
@@ -63,12 +63,12 @@ description: Как устроен каталог Berth, чем реестр о�
 ## Своя сборка реестра
 
 ```bash
-git clone https://github.com/xevfy/berth-registry
-cd berth-registry
+git clone https://github.com/xevfy/lattice-registry
+cd lattice-registry
 npm run validate
 npm run build
 npm run keygen                 # один раз, ключи в .keys/ (gitignored)
-BERTH_SIGNING_KEY="$(cat .keys/berth-signing.key)" npm run sign
+LATTICE_SIGNING_KEY="$(cat .keys/lattice-signing.key)" npm run sign
 ```
 
 Адрес индекса задаётся в настройках приложения, так что собственный каталог можно поднять

@@ -1,14 +1,14 @@
 ---
 title: Публикация проекта
-description: Чек-лист, чтобы проект появился в каталоге Berth автоматически.
+description: Чек-лист, чтобы проект появился в каталоге Lattice автоматически.
 ---
 
 Проект попадает в каталог из своих GitHub-релизов. Всё, что нужно, — topic, аккуратные имена
 ассетов и (для архивов) пара полей руками.
 
-## 1. Topic `berth`
+## 1. Topic `lattice`
 
-В настройках репозитория → **About** → Topics добавь `berth`.
+В настройках репозитория → **About** → Topics добавь `lattice`.
 
 Бот ищет репозитории по этому topic и обновляет каталог раз в 6 часов. Публичный репозиторий —
 не обязательное условие для твоей собственной сборки реестра, но для общего каталога да.
@@ -19,10 +19,10 @@ description: Чек-лист, чтобы проект появился в кат
 `linux|.AppImage|.deb|.rpm`. Архитектура: `aarch64|arm64` или `x86_64|x64|amd64`.
 
 ```
-lyrix-1.4.0-aarch64.zip
-gitty_2.1.0_x64-setup.msi
-app-1.4.0-x86_64.AppImage
-tool_1.0.0_arm64.pkg
+ion-0.1.0-darwin-arm64.tar.gz
+hadron-1.0.0-windows-x64.msi
+tool-1.0.0-linux-x64.AppImage
+tool-1.0.0-darwin-arm64.pkg
 ```
 
 Файлы без архитектуры в имени бот пропустит: угадывать нельзя.
@@ -49,8 +49,8 @@ tool_1.0.0_arm64.pkg
 ```json
 "install": {
   "type": "portable",
-  "stripPrefix": "lyrix-1.4.0/",
-  "executable": "Lyrix.app/Contents/MacOS/Lyrix"
+  "stripPrefix": "ion-0.1.0/",
+  "executable": "ion"
 }
 ```
 
@@ -60,8 +60,8 @@ tool_1.0.0_arm64.pkg
 ## 5. Проверка
 
 ```bash
-cd berth-registry
-GITHUB_TOKEN=$(gh auth token) node scripts/sync-releases.mjs --repo xevfy/lyrix
+cd lattice-registry
+GITHUB_TOKEN=$(gh auth token) node scripts/sync-releases.mjs --repo example/ion
 node scripts/validate.mjs
 node scripts/build-index.mjs
 ```
