@@ -5,7 +5,7 @@
 ## Локально
 
 ```bash
-npm install
+npm ci
 npm run dev     # http://localhost:4321
 npm run build   # dist/
 ```
@@ -15,22 +15,10 @@ npm run build   # dist/
 ```
 src/content/docs/
 ├── index.mdx           # лендинг
-├── guides/
-│   ├── install.md      # установка
-│   ├── registry.md     # каталог и реестр
-│   └── publishing.md   # как добавить проект
-├── reference/
-│   └── manifest.md     # поля манифеста
-├── architecture.md
-└── faq.md
+└── guides/
+    ├── install.md      # установка
+    └── registry.md     # каталог и манифест
 ```
-
-## Правила текста
-
-- Одна страница — одна задача. Не смешивать «как поставить» и «как устроено».
-- Команды копируются как есть, без плейсхолдеров вида `<тут>`, если без них можно обойтись.
-- Внутренние ссылки — абсолютными путями (`/guides/install/`), без `.md`.
-- Правки схемы манифеста идут вместе с PR в `lattice-registry`: версия схемы одна на всё.
 
 ## Деплой
 

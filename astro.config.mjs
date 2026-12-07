@@ -8,7 +8,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Lattice",
-      description: "Хаб для моих open-source проектов: каталог, установка, обновления.",
+      description: "Хаб для open-source проектов: каталог, установка, обновления.",
       defaultLocale: "root",
       locales: {
         root: { label: "Русский", lang: "ru" },
@@ -25,26 +25,11 @@ export default defineConfig({
       },
       sidebar: [
         {
-          label: "Начало работы",
+          label: "Документация",
           items: [
             { label: "Что такое Lattice", slug: "index" },
             { label: "Установка", slug: "guides/install" },
-            { label: "Быстрый старт", slug: "guides/quickstart" },
-          ],
-        },
-        {
-          label: "Руководства",
-          items: [
-            { label: "Каталог и реестр", slug: "guides/registry" },
-            { label: "Публикация проекта", slug: "guides/publishing" },
-          ],
-        },
-        {
-          label: "Справочник",
-          items: [
-            { label: "Манифест проекта", slug: "reference/manifest" },
-            { label: "Архитектура", slug: "architecture" },
-            { label: "FAQ", slug: "faq" },
+            { label: "Каталог и манифест", slug: "guides/registry" },
           ],
         },
       ],
