@@ -28,6 +28,7 @@ export default defineConfig({
           items: [
             { label: "Что такое Berth", slug: "index" },
             { label: "Установка", slug: "guides/install" },
+            { label: "Быстрый старт", slug: "guides/quickstart" },
           ],
         },
         {
